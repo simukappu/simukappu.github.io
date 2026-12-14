@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Tenets I Hold（私が持っているアーキテクチャの信条） - Shota Yamazaki</title>
+  <meta name="description" content="私が持っている 5 つのアーキテクチャの信条。それぞれが何を目指し、何を諦め、どんな条件の下で成り立つのか。変えないこだわりではなく、置き換えるために書いている。">
+  <meta property="og:title" content="Architecture Tenets I Hold（私が持っているアーキテクチャの信条）">
+  <meta property="og:description" content="私が持っている 5 つのアーキテクチャの信条。それぞれが何を目指し、何を諦め、どんな条件の下で成り立つのか。変えないこだわりではなく、置き換えるために書いている。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://simukappu.com/ja/architecture-tenets">
+  <link rel="canonical" href="https://simukappu.com/ja/architecture-tenets">
+  <link rel="alternate" hreflang="en" href="https://simukappu.com/architecture-tenets">
+  <link rel="alternate" hreflang="ja" href="https://simukappu.com/ja/architecture-tenets">
+  <link rel="alternate" hreflang="x-default" href="https://simukappu.com/architecture-tenets">
+  <meta name="robots" content="index, follow">
+  <meta property="og:image" content="https://simukappu.com/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117; color: #e6edf3; min-height: 100vh;
+      display: flex; justify-content: center;
+    }
+    .container { padding: 3.5rem 1.5rem 4rem; max-width: 760px; width: 100%; line-height: 1.7; }
+    a { color: #c9d1d9; text-decoration: underline; text-decoration-color: #484f58; text-underline-offset: 3px; }
+    a:hover { color: #ffffff; text-decoration-color: #8b949e; }
+    p { font-size: 0.95rem; color: #c9d1d9; }
+    p + p { margin-top: 0.8rem; }
+
+    .topnav { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+    .back, .lang { font-size: 0.85rem; color: #8b949e; }
+    h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.01em; padding-bottom: 0.7rem; position: relative; }
+    h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px;
+                border-radius: 2px; background: #58a6ff; }
+    .byline { font-size: 0.85rem; color: #8b949e; margin: 0.9rem 0 1.8rem; }
+    .byline a { color: #c9d1d9; text-decoration: none; }
+    .byline a:hover { color: #ffffff; text-decoration: underline; }
+    .motto { font-size: 1.35rem; font-weight: 600; color: #e6edf3; line-height: 1.4; }
+    .motto-sub { font-size: 1.05rem; color: #e6edf3; margin: 0.3rem 0 1.4rem; }
+    header p:not(.motto):not(.motto-sub) { margin-top: 0.8rem; }
+
+    .index { margin: 2.4rem 0 3rem; padding: 1.1rem 1.3rem; border: 1px solid #21262d; border-radius: 10px; }
+    .index h2 { font-size: 0.8125rem; font-weight: 600; color: #8b949e; letter-spacing: 0.06em;
+                 text-transform: uppercase; margin-bottom: 0.6rem; }
+    .index ol { list-style: none; }
+    .index li + li { border-top: 1px solid #21262d; }
+    .index a { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.55rem 0;
+                color: #e6edf3; font-size: 1rem; text-decoration: none; }
+    .index a:hover { color: #ffffff; }
+    .ix-num { color: #6e7681; font-weight: 600; min-width: 1rem; font-variant-numeric: tabular-nums; }
+
+    .tenet { background: #11161d; border: 1px solid #21262d; border-radius: 12px;
+              padding: 1.8rem 1.8rem 1.4rem; margin-bottom: 1.6rem; scroll-margin-top: 1.5rem; }
+    .num { font-size: 1.3rem; font-weight: 600; color: #6e7681; min-width: 1.4rem; flex: none;
+            font-variant-numeric: tabular-nums; }
+    .tenet h2 { display: flex; align-items: baseline; gap: 0.7rem; font-size: 1.3rem; font-weight: 700;
+                 line-height: 1.35; margin-bottom: 0.8rem; }
+    .lead { font-size: 1rem; color: #e6edf3; font-style: italic; padding-left: 0.9rem; border-left: 2px solid #484f58;
+             margin-bottom: 1.2rem; }
+    .body p { font-size: 0.95rem; }
+    .behind { margin-top: 1.3rem; padding-top: 0.9rem; border-top: 1px solid #21262d;
+               font-size: 0.85rem; color: #8b949e; }
+    .behind span { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+                    margin-bottom: 0.2rem; }
+
+    .closing { text-align: center; font-size: 1.25rem; font-weight: 600; color: #e6edf3; margin: 2.8rem 0 3rem; }
+    .origin h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .signature { margin-top: 2rem; }
+    .updated { color: #8b949e; font-size: 0.85rem; }
+
+    html[lang=ja] body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif; }
+    html[lang=ja] .lead { font-style: normal; }
+    .jp { font-size: 0.9rem; color: #8b949e; }
+    .h1-jp { font-size: 1rem; font-weight: 500; color: #8b949e; letter-spacing: 0; margin-left: 0.6rem;
+              display: inline-block; }
+    .inline-jp { font-size: 0.8em; font-weight: 500; color: #8b949e; }
+    html[lang=ja] .motto-sub { margin-top: 0.7rem; }
+    .jp-title { font-size: 0.95rem; color: #8b949e; margin: -0.5rem 0 0.9rem 2.1rem; }
+    .ix-name { display: flex; flex-direction: column; }
+    .ix-jp { font-size: 0.82rem; color: #8b949e; }
+
+    @media (max-width: 560px) {
+      .container { padding-top: 2.5rem; }
+      h1 { font-size: 1.6rem; }
+      .tenet { padding: 1.4rem 1.2rem 1.1rem; }
+      .num { font-size: 1.15rem; min-width: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="topnav"><a class="back" href="/ja/">&larr; simukappu.com</a><a class="lang" href="/architecture-tenets" hreflang="en" lang="en">English</a></p>
+    <header>
+      <h1>Architecture Tenets I Hold <span class="h1-jp">私が持っているアーキテクチャの信条</span></h1>
+      <p class="byline"><a href="/ja/">山﨑 翔太</a> &middot; 最終更新 2026-12</p>
+      <p class="motto">There is always a better way.<span class="inline-jp">（もっと良いやり方は必ずある。）</span></p>
+      <p class="motto-sub">だから、ここに書いたものは、変えないこだわりではなく、置き換えるためのものだ。</p>
+      <p>5 つの信条（tenets）は、私が設計し、レビューし、運用に関わってきたアーキテクチャについて書いた<a href="https://blog.simukappu.com">ブログ記事</a>から導き出したものだ。設計されるのはシステムだけではなく、組織やプロセスであることも多く、これらはそのすべてに当てはまる。事例はそれぞれの記事に書いた。ここに書いたのは、それらの事例から私が学んできたことだ。AI エージェントに任せる仕事が増えるほど、こうした言語化は大事になると考えている。私がどう判断するかが、エージェントに分かるようになるからだ。信条を書き出して公開したのは、そのためでもある。</p>
+      <p>5 つの信条は、設計の時間軸に沿って並べている。何が設計を制限するのか、設計単位をどう分けるのか、予測できないことの影響を如何に制御するのか、誰が運用するのか、そして本番稼働がそれをどう仕上げるのか。どの信条にも、何を目指していたか、何を諦めたか、どんな条件の上に成り立っていたかを書いた。それを書いておけば、信条が成り立たなくなった時が見えるようになると考えた。条件まで書いてあれば、エージェントにも、その信条を使うのをやめる時が分かる。良いアーキテクトは、こうした信条を見直していくものだと思う。</p>
+    </header>
+
+    <nav class="index" aria-label="Tenets">
+      <h2>5 つの信条</h2>
+      <ol>
+        <li><a href="#tenet-1"><span class="ix-num">1</span><span class="ix-name">The constraint belongs to whoever pays.<span class="ix-jp">制約は、その代価を払う人のものだ。</span></span></a></li>
+        <li><a href="#tenet-2"><span class="ix-num">2</span><span class="ix-name">Every split assigns a guarantee to someone.<span class="ix-jp">分割は、保証を誰かに負わせる。</span></span></a></li>
+        <li><a href="#tenet-3"><span class="ix-num">3</span><span class="ix-name">Architecture controls reach, not cause.<span class="ix-jp">アーキテクチャが制御するのは、原因ではなく影響が届く範囲だ。</span></span></a></li>
+        <li><a href="#tenet-4"><span class="ix-num">4</span><span class="ix-name">Who will run it decides what you can build.<span class="ix-jp">誰が運用するかが、何を作れるかを決める。</span></span></a></li>
+        <li><a href="#tenet-5"><span class="ix-num">5</span><span class="ix-name">Production finishes the criteria that review only drafts.<span class="ix-jp">本番稼働が、レビューが下書きしただけの基準を仕上げる。</span></span></a></li>
+      </ol>
+    </nav>
+
+    <section class="tenet" id="tenet-1">
+      <h2><span class="num">1</span><span class="name">The constraint belongs to whoever pays.</span></h2>
+      <p class="jp-title">制約は、その代価を払う人のものだ。</p>
+      <p class="lead">良いアーキテクトは、設計に与える制約の数字を、その判断に代価を払う人の論理から導く。</p>
+      <div class="body">
+        <p>アーキテクトが自分で決めた制約は好みにすぎない。代価を払う人を特定し、その代価から経済性を考え抜いて導いた制約（条件や限界値）は、論理的な理由を持つ。大事なのは出てきた数字そのものよりその導き方であり、双方が確かめられる 1 つの論理として示すことができると、うまく働く。</p>
+        <p>払われる代価は、お金とは限らない。チームの 1 週間の時間かもしれないし、必要性が証明される前に組織が出してくれる予算かもしれない。いずれにも同じ考え方が当てはまる。誰がそれを負っているのかを見つけ、その人が負っているものから制約を導く。</p>
+        <p>たとえば、AI エージェントの予算を立てるなら、事業の数字から 1 回のリクエストに使ってよい額を導き、モデルもキャッシュも振り分けも、その額に収まるように選ぶ（<a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> のエージェントの例では、事業の 4 つの数字から、0.5 円、米ドルで 1 セントの 3 分の 1 と決まった）。セキュリティの指摘をトリアージするときも、チームが使える時間が予算になる。どの指摘から直すかは、指摘の深刻度ではなく、悪用されたときに代価を払うのが誰か（どのデータで、どのお客様か）から決める。今は直さずに残す指摘も、残してよいと決めるのは、悪用されたときに代価を払う人だ。</p>
+        <p>代償は、導いた制約が、設計が自分のものではない数字に依存することだ。導いた制約が説得力を持つ理由は、そのまま脆さの理由でもある。元になった数字のどれかが動けば、制約も動くからだ。</p>
+        <p>この信条が成り立つのは、依存する数字が共有される間だけだ。代価を払う人がその数字を出さない場では、アーキテクトは別の論理から制約を決めるしかない。</p>
+      </div>
+      <p class="behind"><span>裏付け</span><a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/ai-driven-development-is-a-diagnostic-for-your-organization">AI-Driven Development Is a Diagnostic for Your Organization</a> · <a href="https://blog.simukappu.com/the-difference-was-time-to-notice-japan-s-2026-cybersecurity-incidents-read-from-the-defender-s-side">The Difference Was Time to Notice</a></p>
+    </section>
+    <section class="tenet" id="tenet-2">
+      <h2><span class="num">2</span><span class="name">Every split assigns a guarantee to someone.</span></h2>
+      <p class="jp-title">分割は、保証を誰かに負わせる。</p>
+      <p class="lead">良いアーキテクトは、決して間違ってはならないものを先に決め、その守り手がはっきりするように設計単位を分ける。</p>
+      <div class="body">
+        <p>どう分けるかは、誰に何を任せるかを決めることでもある。分けられるのは、システムだけではない。システムをコンポーネントに、組織をチームに、プロセスを段階に分けると、境界を 1 本引くたびに、守るべき性質（たとえば、在庫の数がずれないこと）は境界のどちらか一方に属し、属した側を受け持つ人が守ることになる。意図していてもいなくても、そうなる。逆に言えば、分割をやめたり依存を減らしたりすれば、その分だけ、誰かが守らなければならない保証が減る。</p>
+        <p>守るべき性質に先に名前を付けると、設計を確かめられるようになる。「在庫の数がずれない」と書けば、テストでもレビューでも確かめられる。「スケールするか」という漠然とした問いのままでは、何を確かめればよいかが決まらない。確率的に振る舞うコンポーネントでは、名前を付けられる正解が一意に決まらないこともあるので、そのときは許容できる幅に名前を付ける。</p>
+        <p>たとえば、パイプラインをストリームとそのコンシューマーに分けるなら、何年も後に足されるコンシューマーも含めて、すべてのコンシューマーが同じデータを二度数えてはならないことを書いておく。<a href="https://blog.simukappu.com/scaling-without-losing-count-architecture-dojo-2022">Scaling Without Losing Count</a> で書いた私の利用量計測の設計は、コンシューマーが冪等であることを期待していたが、後から足されるコンシューマーも含むとは書いていなかった。チームの仕事を役割に分けるなら、役割ごとに何に責任を負うのかを書き出す。私がチームの案件レビューで使う形式も、関係者の一覧（名前、組織、役職）から、役割ごとに何に責任を持ち、何を決められるかの表に変えた（<a href="https://blog.simukappu.com/what-a-design-review-doesn-t-show-you-auditing-my-own-2023-talk">What a Design Review Doesn't Show You</a>）。</p>
+        <p>代償は、守るべき性質を一覧にすると、一覧に無いものが見えにくくなることだ。</p>
+        <p>この信条が成り立つのは、1 つの保証を境界のどちらか一方に置ける間だけだ。<a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a> で在庫台帳から独立して切り出した論理在庫数のように、1 つの保証が境界をまたぐなら、どう分けても持ち主は 1 人に決まらず、突き合わせが保証の役目を担うことになる。</p>
+      </div>
+      <p class="behind"><span>裏付け</span><a href="https://blog.simukappu.com/scaling-without-losing-count-architecture-dojo-2022">Scaling Without Losing Count</a> · <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/ai-agent-evaluation-what-how-when">AI Agent Evaluation</a> · <a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a></p>
+    </section>
+    <section class="tenet" id="tenet-3">
+      <h2><span class="num">3</span><span class="name">Architecture controls reach, not cause.</span></h2>
+      <p class="jp-title">アーキテクチャが制御するのは、原因ではなく影響が届く範囲だ。</p>
+      <p class="lead">良いアーキテクトは、予測できない部分の周りに、決定論的な境界を置く。</p>
+      <div class="body">
+        <p>予測できないことが起きるかどうかは、決められない。決められるのは、その影響がどこまで届くかだけだ。だからアーキテクチャが担う仕事は、影響を閉じ込めるために区切ることと、予測できない部分が生む揺れを、意図しない範囲へ伝えないように吸収することになる。</p>
+        <p>予測できない部分は、技術とは限らない。AI モデルの出力も、ある週のチームの余力も、同じ扱いになる。揺れが届く範囲を区切り、その揺れが来ることを前提に設計する。</p>
+        <p>たとえば、障害時に問題の AZ を、ほかの AZ を巻き込む前に切り離す運用を整備しておく。その代価は、平常時の約 1.5 倍の容量だ。AI モデルの出力が届く先には、決定論的なゲートを置く。<a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> の開発基盤の回答では、AI が書いたコードは、仕様から作った参照モデルと一致したときだけ自動でマージされる。チームの余力も、一部をアサインせずに残しておけば、突発の依頼はすべての仕事ではなく、そこで受け止められる。</p>
+        <p>境界は、その外側を守らないという判断で、境界を 1 つ置くごとに、運用するものが 1 つ増える。そして、吸収する部品は、吸収した揺れも隠してしまう。だから計器を付ける。余力がどれだけ使われたか、ゲートがどれだけ人の判断に回したかを数えておく。</p>
+        <p>この信条が成り立つのは、予測できない部分が、おかしいと分かる形で現れる間だけだ。何もかもが正常に見えたまま処理だけが終わらなくなるグレー障害のように、揺れが静かに起きると、区切る仕組みも吸収する仕組みも動かない。そのときに先に要るのは、部品が正常に見えるかではなく、処理が終わっているかを測る信号だ。</p>
+      </div>
+      <p class="behind"><span>裏付け</span><a href="https://blog.simukappu.com/resilience-beyond-multi-az-bulkheads-and-shock-absorbers-architecture-dojo-2024">Resilience Beyond Multi-AZ</a> · <a href="https://blog.simukappu.com/scaling-peak-traffic-from-planned-offloads-to-unpredictable-bursts">Scaling Peak Traffic</a> · <a href="https://blog.simukappu.com/ai-agent-evaluation-what-how-when">AI Agent Evaluation</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a></p>
+    </section>
+    <section class="tenet" id="tenet-4">
+      <h2><span class="num">4</span><span class="name">Who will run it decides what you can build.</span></h2>
+      <p class="jp-title">誰が運用するかが、何を作れるかを決める。</p>
+      <p class="lead">良いアーキテクトは、チームが担うことになる運用の仕事を、コストの一部として数える。</p>
+      <div class="body">
+        <p>どの設計も、誰かが担わなければならない運用の仕事を生む。容量の計画、障害への対応、性能やセキュリティの調整、そして夜間や休日も障害に備える当番などがそうだ。ベンダーが価格に含めていたものは、その部品を自分たちで持った瞬間に、チームの人の時間として戻ってくる。依存を足すほど、その仕事は増える。依存を減らせば、チームが担う仕事も減る。</p>
+        <p>担う仕事を数えるという考え方は、これから入れるプロセスや、これから引くチームの境界にも当てはまる。誰かがそれを回すことになり、その人たちが何を回せるかが、たいてい、その設計が正しいかどうかを決める。</p>
+        <p>たとえば、モデルをセルフホストすると決める前に、モデルの更新、スケーリング、障害対応の当番を、チームの時間として数える。<a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> で比較をやり直すと、セルフホストが見合うかどうかは、モデルが受け持つ処理によって決まった。安定して大量に流れる処理なら、見合う。プロセスでも同じだ。新しいレビューの形式を入れるなら、それを回す人に自分で書いてもらう。私のチームでは、より良い一覧を渡しても上手くいかなかったが、自分で書く方法は上手くいった。</p>
+        <p>代償は、こうした負担の見積もりが曖昧になりやすく、その多くを自分では決められないことだ。そのうえ、「負担が大きいから何も変えない」という言い訳にも使われやすい。</p>
+        <p>この信条が成り立つのは、誰が運用するのかが見えている間だけだ。何年も後に別のチームへ引き継がれる設計のように、運用する人がまだ決まっていないと、担う仕事を数える相手がいない。そのときは、誰が受け取っても回せるように、依存を減らす。そして、その設計が何を前提にしているか（たとえば、想定している負荷や、依存している外部のサービス）を書き残しておく。受け取ったチームは、その前提が崩れたときに、見直すべきだと分かる。</p>
+      </div>
+      <p class="behind"><span>裏付け</span><a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/resilience-beyond-multi-az-bulkheads-and-shock-absorbers-architecture-dojo-2024">Resilience Beyond Multi-AZ</a> · <a href="https://blog.simukappu.com/ai-driven-development-is-a-diagnostic-for-your-organization">AI-Driven Development Is a Diagnostic for Your Organization</a></p>
+    </section>
+    <section class="tenet" id="tenet-5">
+      <h2><span class="num">5</span><span class="name">Production finishes the criteria that review only drafts.</span></h2>
+      <p class="jp-title">本番稼働が、レビューが下書きしただけの基準を仕上げる。</p>
+      <p class="lead">良いアーキテクトは、本番稼働から返ってくる結果を見て、設計の基準を見直し続ける仕組み（ループ）を持つ。</p>
+      <div class="body">
+        <p>実際の負荷に触れる前に書いた基準は、仮説だ。それは、プラットフォームの受け入れ基準にも、プロセスの完了の定義にも同じように当てはまる。完全な基準を前もって書けるなら、試してみる理由はそもそも無い。</p>
+        <p>だから設計は、自分の基準を見直す手段を持っていなければならず、誰かがその見直しを受け持たなければならない。持ち主のいないループは、もっと急がなければならないとされる仕事に負けて止まり、基準も見直されなくなる。ループを作るより、持ち続ける方が難しい。</p>
+        <p>たとえば、移行の判定基準を決めるなら、それを試している途中で書き直す前提で計画し、誰が書き直すかを決めておく。<a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> で書いた全国規模のデータ基盤の移行では、PoC の開始前に決めた基準を一度は満たしたが、基準は PoC の試験を重ねる途中で書き直され、それでも本番の負荷は、誰の落ち度でもなく、その基準を超えて伸びた。プロセスでも同じだ。レビューで答えが出ない問いは、開いたままにせず、責任者と期限を決めて宿題にする。</p>
+        <p>代償は、速さと、逃げているように見えることだ。基準を見直す前提で答えると、答えにはいつも条件と期限が付き、言い切るより遅くなる。条件の付いた答えは、一言では承認してもらえない。その条件が自分にとって何を意味するのかを、相手ごとに説明して、合意を積み上げることになる。</p>
+        <p>この信条が成り立つのは、本番に出た後でも基準を見直せる間だけだ。<a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> の文字列比較方法のように、データが入る前にしか決められず、後のどの試験でも見直せない設定もある。そこは最初に決めきるしかない。</p>
+      </div>
+      <p class="behind"><span>裏付け</span><a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/the-difference-was-time-to-notice-japan-s-2026-cybersecurity-incidents-read-from-the-defender-s-side">The Difference Was Time to Notice</a></p>
+    </section>
+
+    <p class="closing">— unless you know better ones.<span class="inline-jp">（もっと良いものを知っているのでなければ）</span></p>
+
+    <section class="origin">
+      <h2>これらが参考にしていること</h2>
+      <p>冒頭の一文は、トーマス・エジソンの言葉と<a href="https://www.oxfordreference.com/display/10.1093/acref/9780191826719.001.0001/q-oro-ed4-00003960">されることが多い</a>。何年も前から私のモットーで、置き換えるつもりはない。このページで唯一の原則だ。上の 5 つは信条で、いずれ置き換えるつもりでいる。その理由が、この一文だ。</p>
+      <p>2023 年に、私はクラウドアーキテクトの役割について講演した。<a href="https://speakerdeck.com/simukappu/how-to-become-a-cloud-architect">スライドは今も公開している</a>。上の 5 つの信条のうち 4 つは、その講演に前身があり、そのうちの 1 つは、今ではほぼ逆のことを言っている。残りの 1 つ（信条 2）は、講演には出てこない。どれがどれかは、<a href="https://blog.simukappu.com/what-a-design-review-doesn-t-show-you-auditing-my-own-2023-talk">What a Design Review Doesn't Show You</a> で書いている。</p>
+      <p>結びの一行は、Amazon の慣習にならっている。Amazon では、信条（tenets）を強い意見として書き、「もっと良いものを知っているのでなければ」で締める。より良いものが来たら、置き換えられる前提だからだ（<a href="https://aws.amazon.com/blogs/enterprise-strategy/tenets-supercharging-decision-making/">AWS のブログ</a>）。このページも、より良いものに出会ったら書き換える。冒頭の最終更新の日付は、そのためにある。</p>
+    </section>
+  </div>
+</body>
+</html>

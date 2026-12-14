@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Tenets I Hold - Shota Yamazaki</title>
+  <meta name="description" content="Five architecture tenets I hold, each with what it aims for, what it gives up, and the conditions it stands on. Written to be replaced rather than defended.">
+  <meta property="og:title" content="Architecture Tenets I Hold">
+  <meta property="og:description" content="Five architecture tenets I hold, each with what it aims for, what it gives up, and the conditions it stands on. Written to be replaced rather than defended.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://simukappu.com/architecture-tenets">
+  <link rel="canonical" href="https://simukappu.com/architecture-tenets">
+  <link rel="alternate" hreflang="en" href="https://simukappu.com/architecture-tenets">
+  <link rel="alternate" hreflang="ja" href="https://simukappu.com/ja/architecture-tenets">
+  <link rel="alternate" hreflang="x-default" href="https://simukappu.com/architecture-tenets">
+  <meta name="robots" content="index, follow">
+  <meta property="og:image" content="https://simukappu.com/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117; color: #e6edf3; min-height: 100vh;
+      display: flex; justify-content: center;
+    }
+    .container { padding: 3.5rem 1.5rem 4rem; max-width: 760px; width: 100%; line-height: 1.7; }
+    a { color: #c9d1d9; text-decoration: underline; text-decoration-color: #484f58; text-underline-offset: 3px; }
+    a:hover { color: #ffffff; text-decoration-color: #8b949e; }
+    p { font-size: 0.95rem; color: #c9d1d9; }
+    p + p { margin-top: 0.8rem; }
+
+    .topnav { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+    .back, .lang { font-size: 0.85rem; color: #8b949e; }
+    h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.01em; padding-bottom: 0.7rem; position: relative; }
+    h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px;
+                border-radius: 2px; background: #58a6ff; }
+    .byline { font-size: 0.85rem; color: #8b949e; margin: 0.9rem 0 1.8rem; }
+    .byline a { color: #c9d1d9; text-decoration: none; }
+    .byline a:hover { color: #ffffff; text-decoration: underline; }
+    .motto { font-size: 1.35rem; font-weight: 600; color: #e6edf3; line-height: 1.4; }
+    .motto-sub { font-size: 1.05rem; color: #e6edf3; margin: 0.3rem 0 1.4rem; }
+    header p:not(.motto):not(.motto-sub) { margin-top: 0.8rem; }
+
+    .index { margin: 2.4rem 0 3rem; padding: 1.1rem 1.3rem; border: 1px solid #21262d; border-radius: 10px; }
+    .index h2 { font-size: 0.8125rem; font-weight: 600; color: #8b949e; letter-spacing: 0.06em;
+                 text-transform: uppercase; margin-bottom: 0.6rem; }
+    .index ol { list-style: none; }
+    .index li + li { border-top: 1px solid #21262d; }
+    .index a { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.55rem 0;
+                color: #e6edf3; font-size: 1rem; text-decoration: none; }
+    .index a:hover { color: #ffffff; }
+    .ix-num { color: #6e7681; font-weight: 600; min-width: 1rem; font-variant-numeric: tabular-nums; }
+
+    .tenet { background: #11161d; border: 1px solid #21262d; border-radius: 12px;
+              padding: 1.8rem 1.8rem 1.4rem; margin-bottom: 1.6rem; scroll-margin-top: 1.5rem; }
+    .num { font-size: 1.3rem; font-weight: 600; color: #6e7681; min-width: 1.4rem; flex: none;
+            font-variant-numeric: tabular-nums; }
+    .tenet h2 { display: flex; align-items: baseline; gap: 0.7rem; font-size: 1.3rem; font-weight: 700;
+                 line-height: 1.35; margin-bottom: 0.8rem; }
+    .lead { font-size: 1rem; color: #e6edf3; font-style: italic; padding-left: 0.9rem; border-left: 2px solid #484f58;
+             margin-bottom: 1.2rem; }
+    .body p { font-size: 0.95rem; }
+    .behind { margin-top: 1.3rem; padding-top: 0.9rem; border-top: 1px solid #21262d;
+               font-size: 0.85rem; color: #8b949e; }
+    .behind span { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+                    margin-bottom: 0.2rem; }
+
+    .closing { text-align: center; font-size: 1.25rem; font-weight: 600; color: #e6edf3; margin: 2.8rem 0 3rem; }
+    .origin h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .signature { margin-top: 2rem; }
+    .updated { color: #8b949e; font-size: 0.85rem; }
+
+    html[lang=ja] body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif; }
+    html[lang=ja] .lead { font-style: normal; }
+    .jp { font-size: 0.9rem; color: #8b949e; }
+    .h1-jp { font-size: 1rem; font-weight: 500; color: #8b949e; letter-spacing: 0; margin-left: 0.6rem;
+              display: inline-block; }
+    .inline-jp { font-size: 0.8em; font-weight: 500; color: #8b949e; }
+    html[lang=ja] .motto-sub { margin-top: 0.7rem; }
+    .jp-title { font-size: 0.95rem; color: #8b949e; margin: -0.5rem 0 0.9rem 2.1rem; }
+    .ix-name { display: flex; flex-direction: column; }
+    .ix-jp { font-size: 0.82rem; color: #8b949e; }
+
+    @media (max-width: 560px) {
+      .container { padding-top: 2.5rem; }
+      h1 { font-size: 1.6rem; }
+      .tenet { padding: 1.4rem 1.2rem 1.1rem; }
+      .num { font-size: 1.15rem; min-width: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="topnav"><a class="back" href="/">&larr; simukappu.com</a><a class="lang" href="/ja/architecture-tenets" hreflang="ja" lang="ja">日本語</a></p>
+    <header>
+      <h1>Architecture Tenets I Hold</h1>
+      <p class="byline"><a href="/">Shota Yamazaki</a> &middot; Last updated 2026-12</p>
+      <p class="motto">There is always a better way.</p>
+      <p class="motto-sub">So these are written to be replaced, not held onto.</p>
+      <p>Five tenets, drawn from the posts on <a href="https://blog.simukappu.com">my blog</a> about architectures I helped design, review, or operate. What gets designed is not only a system. It is often an organization or a process, and these hold across all of them. The cases are in the posts. What is here is what those cases taught me. The more work goes to AI agents, the more it matters to put lessons like these into words, because it lets an agent understand how I make judgments. That is part of why I wrote and published these tenets.</p>
+      <p>They follow the timeline of a design: what constrains it, how its units are split, how to control the effects of the unpredictable, who will run it, and how production finishes it. Each one says what it was trying to achieve, what it gave up, and the conditions it held under. Write those down and the moment a tenet stops holding becomes visible. A tenet that carries its conditions can also tell an agent when to stop using it. Good architects, I think, revise tenets like these.</p>
+    </header>
+
+    <nav class="index" aria-label="Tenets">
+      <h2>The five tenets</h2>
+      <ol>
+        <li><a href="#tenet-1"><span class="ix-num">1</span><span class="ix-name">The constraint belongs to whoever pays.</span></a></li>
+        <li><a href="#tenet-2"><span class="ix-num">2</span><span class="ix-name">Every split assigns a guarantee to someone.</span></a></li>
+        <li><a href="#tenet-3"><span class="ix-num">3</span><span class="ix-name">Architecture controls reach, not cause.</span></a></li>
+        <li><a href="#tenet-4"><span class="ix-num">4</span><span class="ix-name">Who will run it decides what you can build.</span></a></li>
+        <li><a href="#tenet-5"><span class="ix-num">5</span><span class="ix-name">Production finishes the criteria that review only drafts.</span></a></li>
+      </ol>
+    </nav>
+
+    <section class="tenet" id="tenet-1">
+      <h2><span class="num">1</span><span class="name">The constraint belongs to whoever pays.</span></h2>
+      <p class="lead">Good architects derive the numbers that constrain a design from the logic of whoever pays for the decision.</p>
+      <div class="body">
+        <p>A constraint an architect sets alone is only a preference. Find whoever pays, think through the economics of what they pay, and the constraint you derive, whether a condition or a limit, has a reason behind it. The derivation matters more than the figure itself, and it works well when expressed as one line of reasoning both sides can check.</p>
+        <p>The cost being paid is not always money. It can be hours of a team's week, or what an organization will fund before the need is proven, and the same reasoning applies: find who carries it, and derive the constraints from what they carry.</p>
+        <p>For example, if you are budgeting an AI agent, derive what one request may cost from the business numbers, and choose the model, the cache, and the routing to fit inside it. (For the agent in <a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a>, four business numbers set that at 0.5 yen, a third of a US cent.) When you triage security findings, the hours the team can spend are the budget, and which findings to fix first comes from who would pay if a finding were exploited, which data and which customers, rather than from the finding's severity score. And whether a finding may be left unfixed for now is for whoever would pay for its exploit to decide.</p>
+        <p>The cost is that a derived constraint depends on figures the design does not own. What makes it defensible is also what makes it fragile, because it moves whenever its inputs move.</p>
+        <p>This tenet holds only while the figures it depends on are shared. Where the people who pay will not share them, the architect has to set the constraint on some other reasoning.</p>
+      </div>
+      <p class="behind"><span>Behind this</span><a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/ai-driven-development-is-a-diagnostic-for-your-organization">AI-Driven Development Is a Diagnostic for Your Organization</a> · <a href="https://blog.simukappu.com/the-difference-was-time-to-notice-japan-s-2026-cybersecurity-incidents-read-from-the-defender-s-side">The Difference Was Time to Notice</a></p>
+    </section>
+    <section class="tenet" id="tenet-2">
+      <h2><span class="num">2</span><span class="name">Every split assigns a guarantee to someone.</span></h2>
+      <p class="lead">Good architects name what must never be wrong first, then split the design into units so each has a clear owner.</p>
+      <div class="body">
+        <p>How you split a design also decides who is responsible for what, and systems are not the only thing that gets split. Split a system into components, an organization into teams, or a process into stages, and every boundary you draw places each property that must hold, such as a stock count that must not drift, on one side of it, and makes whoever owns that side responsible for it. That happens whether intended or not. The reverse also holds: each split you avoid and each dependency you remove leaves one less guarantee for someone to carry.</p>
+        <p>Naming the invariant first also makes a design checkable. "The stock count never drifts" can be tested and reviewed. "Will it scale?" cannot, because it does not say what to check. Where a component behaves probabilistically, there may be no single correct answer to name, and then you name the tolerance instead.</p>
+        <p>For example, if you split a pipeline into a stream and its consumers, write down that every consumer, including ones added years later, must never count the same record twice. The metering design I described in <a href="https://blog.simukappu.com/scaling-without-losing-count-architecture-dojo-2022">Scaling Without Losing Count</a> expected consumers to be idempotent, but did not say this included consumers added later. If you split a team's work into roles, write down what each role is responsible for. The format I use for my team's engagement reviews went the same way, from a list of people (names, organizations, titles) to a table of what each role is responsible for and what it can decide (<a href="https://blog.simukappu.com/what-a-design-review-doesn-t-show-you-auditing-my-own-2023-talk">What a Design Review Doesn't Show You</a>).</p>
+        <p>The cost is that once the properties are listed, anything not on the list becomes harder to see.</p>
+        <p>This tenet holds only while each guarantee can sit on one side of a boundary. When one has to span two, no split gives it a single owner, and reconciliation has to carry the guarantee. The logical stock count in <a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a> is one: extracted from the inventory ledger for the cart while the ledger stayed on-premises, it spans the boundary.</p>
+      </div>
+      <p class="behind"><span>Behind this</span><a href="https://blog.simukappu.com/scaling-without-losing-count-architecture-dojo-2022">Scaling Without Losing Count</a> · <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/ai-agent-evaluation-what-how-when">AI Agent Evaluation</a> · <a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a></p>
+    </section>
+    <section class="tenet" id="tenet-3">
+      <h2><span class="num">3</span><span class="name">Architecture controls reach, not cause.</span></h2>
+      <p class="lead">Good architects put a deterministic boundary around the part they cannot predict.</p>
+      <div class="body">
+        <p>You do not get to decide whether the unpredictable happens, only how far its effects travel. What architecture does, then, is partition, which keeps the effects confined, and absorb, which takes up variance instead of letting it spread.</p>
+        <p>The unpredictable part need not be technical. An AI model's output and a team's capacity in a given week take the same treatment: bound where the variance can reach, and design on the assumption that it will arrive.</p>
+        <p>For example, set up the operation that drains a failing Availability Zone before it takes down the others, at the price of roughly 1.5 times the baseline capacity. Put a deterministic gate where an AI model's output lands: in the development platform answer in <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a>, AI-written code merges automatically only when it matches a reference model built from the spec. Keep part of a team's capacity unassigned, so that an urgent request lands there rather than on every piece of work.</p>
+        <p>A boundary is a decision not to protect what lies beyond it, and each one is another thing to operate. Every absorber also hides the variance it absorbs, so give it a meter: count how often the slack gets used, or how often the gate sends code to a human.</p>
+        <p>This tenet holds only while the unpredictable part shows itself. When it fails quietly, as a gray failure does when everything looks healthy and work simply stops finishing, neither the boundary nor the absorber acts. What it needs first is a signal that measures whether work finishes, not whether components look healthy.</p>
+      </div>
+      <p class="behind"><span>Behind this</span><a href="https://blog.simukappu.com/resilience-beyond-multi-az-bulkheads-and-shock-absorbers-architecture-dojo-2024">Resilience Beyond Multi-AZ</a> · <a href="https://blog.simukappu.com/scaling-peak-traffic-from-planned-offloads-to-unpredictable-bursts">Scaling Peak Traffic</a> · <a href="https://blog.simukappu.com/ai-agent-evaluation-what-how-when">AI Agent Evaluation</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a></p>
+    </section>
+    <section class="tenet" id="tenet-4">
+      <h2><span class="num">4</span><span class="name">Who will run it decides what you can build.</span></h2>
+      <p class="lead">Good architects count what the team will carry as part of the cost.</p>
+      <div class="body">
+        <p>Every design creates operational work that someone will carry: capacity to plan, faults to handle, performance and security to tune, and someone on call for incidents at night and on weekends, among others. What a vendor folds into a price comes back as staff time the moment you take the component in-house. Every dependency you add is more of that work, so removing one also lowers what the team carries.</p>
+        <p>The same counting applies to a process you are about to introduce or a team boundary you are about to draw. Someone will run it, and what they can run usually settles whether the design is the right one.</p>
+        <p>For example, before you decide to self-host a model, count model updates, scaling, and on-call as staff time. When I re-ran the comparison in <a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a>, whether self-hosting paid off depended on the job the model does. A job with steady, high volume was worth hosting. The same goes for a process. Before you introduce a review format, have the people who will run it write it. On my team, handing over a better list did not work, but having people write it themselves did.</p>
+        <p>The cost is that these estimates are vague and mostly outside your control, and they are easy to use as an excuse for changing nothing.</p>
+        <p>This tenet holds only while you can see who will run it. When a design will pass to another team years from now, nobody is there yet to count the work against. Then reduce the dependencies so that whoever receives it can run it, and write down what the design assumes, such as the load it expects and the services it depends on. The team that receives it can then tell when those assumptions stop holding.</p>
+      </div>
+      <p class="behind"><span>Behind this</span><a href="https://blog.simukappu.com/the-unit-economics-of-an-ai-agent-budgeting-before-you-build">The Unit Economics of an AI Agent</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/resilience-beyond-multi-az-bulkheads-and-shock-absorbers-architecture-dojo-2024">Resilience Beyond Multi-AZ</a> · <a href="https://blog.simukappu.com/ai-driven-development-is-a-diagnostic-for-your-organization">AI-Driven Development Is a Diagnostic for Your Organization</a></p>
+    </section>
+    <section class="tenet" id="tenet-5">
+      <h2><span class="num">5</span><span class="name">Production finishes the criteria that review only drafts.</span></h2>
+      <p class="lead">Good architects keep a loop that revises a design's criteria based on what production shows them.</p>
+      <div class="body">
+        <p>Criteria written before contact with real load are hypotheses. That is as true of a definition of done for a process as it is of acceptance criteria for a platform. If a complete one could be written in advance there would be no reason to run the trial at all.</p>
+        <p>So a design has to carry the means of revising its own criteria, and someone has to own the revising. A loop without an owner loses to work that is treated as more urgent, stops, and the criteria stop being revised. Keeping a loop going is harder than building one.</p>
+        <p>For example, when you set the exit criteria for a migration, plan to revise them while the runs that test them are underway, and name who will. In the migration at national scale I described in <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a>, the PoC once met the criteria set before it started, but they were revised partway through its series of runs, and production still grew past them, with no one to blame. The same goes for a process. In a review, give a question that gets no answer an owner and a deadline instead of leaving it open.</p>
+        <p>The cost is speed, and looking like you are dodging the question. Answering on the assumption that the criteria will be revised attaches conditions and an expiry to every answer, which is slower than stating one. A conditional answer cannot be signed off in a single line. You explain to each stakeholder what the conditions mean, and agreement builds one explanation at a time.</p>
+        <p>This tenet holds only while the criteria can still be revised after launch. Some settings, such as how strings compare in <a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a>, can only be decided before data arrives, and no later run will reopen them. Those have to be settled at the start.</p>
+      </div>
+      <p class="behind"><span>Behind this</span><a href="https://blog.simukappu.com/when-the-poc-passed-but-production-didn-t-defining-good-enough-at-national-scale">When the PoC Passed but Production Didn't</a> · <a href="https://blog.simukappu.com/three-responses-to-ai-s-probabilistic-core-architecture-dojo-2026">Three Responses to AI's Probabilistic Core</a> · <a href="https://blog.simukappu.com/4-lessons-from-dissecting-production-systems-at-scale-architecture-dojo-2025">4 Lessons from Dissecting Production Systems at Scale</a> · <a href="https://blog.simukappu.com/three-pivots-in-ai-driven-development">Three Pivots in AI-Driven Development</a> · <a href="https://blog.simukappu.com/the-difference-was-time-to-notice-japan-s-2026-cybersecurity-incidents-read-from-the-defender-s-side">The Difference Was Time to Notice</a></p>
+    </section>
+
+    <p class="closing">— unless you know better ones.</p>
+
+    <section class="origin">
+      <h2>What these draw on</h2>
+      <p>The opening line is <a href="https://www.oxfordreference.com/display/10.1093/acref/9780191826719.001.0001/q-oro-ed4-00003960">usually attributed to Thomas Edison</a>. It has been my motto for years, and I am not looking to replace it. It is the one principle on this page. The five above are tenets: I expect to replace them, and this line is why.</p>
+      <p>In 2023 I gave a talk on what a cloud architect does, and <a href="https://speakerdeck.com/simukappu/how-to-become-a-cloud-architect">the slides are still up</a>. Four of the five tenets above started in that talk, and one of those four now says close to the opposite. The other one, tenet 2, does not appear there. <a href="https://blog.simukappu.com/what-a-design-review-doesn-t-show-you-auditing-my-own-2023-talk">What a Design Review Doesn't Show You</a> covers which is which.</p>
+      <p>The closing line follows an Amazon convention. Tenets there are written as strong opinions and end with "unless you know better ones", because a tenet is expected to be replaced when a better one arrives (<a href="https://aws.amazon.com/blogs/enterprise-strategy/tenets-supercharging-decision-making/">as AWS has described on its blog</a>). This page will be rewritten the same way when I meet a better one. That is what the date at the top is for.</p>
+    </section>
+  </div>
+</body>
+</html>
